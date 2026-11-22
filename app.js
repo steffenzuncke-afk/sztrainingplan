@@ -112,23 +112,46 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'up6', name: 'Wrist curls', metric: 'weight' }
         ]},
         { id: 'uf3', name: 'Upper - Pull', target: 1, kind: 'all', children: [
-          { id: 'up11', name: 'Pull ups / pull downs', metric: 'weight' },
+          { id: 'up11', name: 'Pull ups / pull downs', metric: 'weight', note: 'focus on the negative' },
+          { id: 'up7', name: 'Wrist side twists', metric: 'reps', unit: 'reps', note: 'long stick' },
           { id: 'up12', name: 'Side raises lying on bench', metric: 'weight' },
-          { id: 'up7', name: 'Wrist side twists', metric: 'reps', unit: 'reps', note: 'long stick' }
+          { id: 'up13', name: 'Elastiboy curls', metric: 'reps' }
         ]}
       ]
     },
     mobility: {
       name: 'Mobility', colour: 'var(--stretch)',
       blocks: [
-        { id: 'm1', name: 'Lower & Middle Back Mobility', target: 1, kind: 'all', children: [
-          { id: 'mb-foam', name: 'Foam roller', metric: 'hold' },
-          { id: 'mb-sphinx', name: 'Sphinx pose', metric: 'hold', note: 'arms more forward' },
-          { id: 'mb-arch', name: 'Arched back, bikram style', metric: 'hold', note: 'back and sides — standing, on knees or sitting' },
-          { id: 'mb-twist', name: 'Side twists', metric: 'hold', retired: true },
+        { id: 'm1', name: 'Middle & Upper Back', target: 1, kind: 'all', note: 'mobility and tiredness solve', children: [
+          { id: 'mb-foam', name: 'Foam roller holds', metric: 'hold' },
+          { id: 'mb-sphinx', name: 'Sphinx', metric: 'hold', note: 'arms more forward' },
+          { id: 'mb-arch', name: 'Arched back', metric: 'hold', note: 'like bikram yoga' },
+          { id: 'mb-wheel', name: 'Wheel pose', metric: 'hold' },
           { id: 'm1a', name: 'Lower & middle back', metric: 'hold', note: 'whole block, before it was split', retired: true }
         ]},
-        { id: 'm2', name: 'Glutes / Arched Back', target: 1, kind: 'all', children: [
+        { id: 'm7', name: 'Side - Back', target: 1, kind: 'all', children: [
+          { id: 'sb-side', name: 'Side stretch', metric: 'hold', note: 'yoga standing, or sitting Z legged' },
+          { id: 'sb-arch', name: 'Arched bikram side', metric: 'hold' },
+          { id: 'mb-twist', name: 'Side twists', metric: 'hold' }
+        ]},
+        { id: 'm6', name: 'Chest / Shoulders', target: 1, kind: 'all', children: [
+          { id: 'cs-side', name: 'Lying on one side', metric: 'hold', note: 'upper chest' },
+          { id: 'cs-puppy', name: 'Puppy pose', metric: 'hold' },
+          { id: 'cs-pray', name: 'Praying child pose', metric: 'hold', note: 'stretched out, raised' },
+          { id: 'cs-bolster', name: 'Bolster stretch / cactus pose', metric: 'hold', retired: true },
+          { id: 'cs-bench', name: 'Weighted bench', metric: 'hold', retired: true }
+        ]},
+        { id: 'm3', name: 'Ham & Lower Back', target: 1, kind: 'all', children: [
+          { id: 'hb-straight', name: 'Forward fold straight leg', metric: 'hold' },
+          { id: 'hb-bent', name: 'Forward fold bent leg', metric: 'hold' },
+          { id: 'hb-sit', name: 'Sitting forward fold', metric: 'hold' },
+          { id: 'hm-single', name: 'Single leg forward fold', metric: 'hold' },
+          { id: 'mb-pancake', name: 'Pancake', metric: 'hold', note: 'sit and hold' },
+          { id: 'hm-long', name: 'Forward fold long', metric: 'hold', note: 'standing or on floor \u2014 split into the three folds above', retired: true },
+          { id: 'hm-cork', name: 'Cork ball', metric: 'hold', retired: true },
+          { id: 'hm-jeff', name: 'Jefferson curl', metric: 'hold', retired: true }
+        ]},
+        { id: 'm2', name: 'Glutes', target: 1, kind: 'all', children: [
           { id: 'gl-fig4', name: 'Figure 4', metric: 'hold', note: 'against wall' },
           { id: 'gl-pigeon', name: 'Pigeon pose', metric: 'hold' },
           { id: 'gl-child', name: 'Sitting yogi style / cross legged childs pose', metric: 'hold' },
@@ -137,29 +160,16 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'gl-yogi', name: 'Sitting yogi style', metric: 'hold', retired: true },
           { id: 'm2a', name: 'Glutes / arched back', metric: 'hold', note: 'whole block, before it was split', retired: true }
         ]},
-        { id: 'm3', name: 'Hamstring', target: 1, kind: 'all', children: [
-          { id: 'hm-cork', name: 'Cork ball', metric: 'hold', note: 'use it more, it gives a lot' },
-          { id: 'hm-single', name: 'Single leg forward fold', metric: 'hold' },
-          { id: 'mb-pancake', name: 'Pancake', metric: 'hold', note: 'sit and hold' },
-          { id: 'hm-long', name: 'Forward fold long', metric: 'hold', note: 'standing or on floor' },
-          { id: 'hm-jeff', name: 'Jefferson curl', metric: 'hold', retired: true }
-        ]},
-        { id: 'm4', name: 'Inner Thigh / Groin', target: 1, kind: 'all', children: [
-          { id: 'ih-baby', name: 'Happy baby', metric: 'hold' },
+        { id: 'm4', name: 'Inner Thigh', target: 1, kind: 'all', children: [
           { id: 'ih-frog', name: 'Frog', metric: 'hold' },
-          { id: 'ih-vwall', name: 'V against wall', metric: 'hold' },
-          { id: 'hm-wide', name: 'Wide splits forward fold', metric: 'hold' }
+          { id: 'ih-vwall', name: 'V against wall', metric: 'hold', note: 'feet out only' },
+          { id: 'hm-wide', name: 'Wide splits forward fold', metric: 'hold' },
+          { id: 'ih-baby', name: 'Happy baby', metric: 'hold' }
         ]},
         { id: 'm5', name: 'Hip Flexor / Quad', target: 1, kind: 'all', children: [
           { id: 'hq-lunge', name: 'Lizard pose + quad', metric: 'hold' },
           { id: 'hq-nordic', name: 'Nordic hip flexor', metric: 'hold' },
           { id: 'hq-sit', name: 'Sitting on legs, leaning backwards', metric: 'hold' }
-        ]},
-        { id: 'm6', name: 'Chest / Shoulders', target: 1, kind: 'all', children: [
-          { id: 'cs-side', name: 'Lying on one side', metric: 'hold', note: 'upper chest' },
-          { id: 'cs-bolster', name: 'Bolster stretch / cactus pose', metric: 'hold' },
-          { id: 'cs-puppy', name: 'Puppy pose', metric: 'hold' },
-          { id: 'cs-bench', name: 'Weighted bench', metric: 'hold' }
         ]}
       ]
     },
@@ -173,9 +183,9 @@ try { if (navigator.storage && navigator.storage.persist) {
       ]
     },
     outdoor: {
-      name: 'Fun Stuff', colour: 'var(--outdoor)', untracked: true,
+      name: 'Others', colour: 'var(--outdoor)', untracked: true,
       blocks: [
-        { id: 'out', name: 'Fun Stuff', kind: 'all', children: [
+        { id: 'out', name: 'Others', kind: 'all', children: [
           { id: 'out-f', name: 'Outdoor climb - number of falls', metric: 'reps', unit: 'falls' },
           { id: 'out-log', name: 'Outdoor climb - simple text log', metric: 'note', note: 'what happened, how it felt' },
           { id: 'fun-hand', name: 'Handstand practise', metric: 'note', note: 'how it went' },
@@ -301,7 +311,56 @@ try { if (navigator.storage && navigator.storage.persist) {
     { id: "e17936086508457gqy", leaf: "up10", date: "2026-11-02", v: { reps: "5,5,5" }, at: 1793608650845 },
     { id: "e1793608972288t3ju", leaf: "mb-foam", date: "2026-11-02", v: { mins: "4" }, at: 1793608972288 },
     { id: "e1793608997489vf93", leaf: "mb-pancake", date: "2026-11-02", v: { mins: "2,2" }, at: 1793608997489 },
-    { id: "e1793609323245or5f", leaf: "ih-frog", date: "2026-11-02", v: { mins: "3" }, at: 1793609323245 }
+    { id: "e1793609323245or5f", leaf: "ih-frog", date: "2026-11-02", v: { mins: "3" }, at: 1793609323245 },
+    { id: "e1793698473863nrs2", leaf: "hm-long", date: "2026-11-03", v: { mins: "3" }, at: 1793698473866 },
+    { id: "e1793702058097ztbo", leaf: "rn-a", date: "2026-11-03", v: { distance: "7.5", time: "46.53", desc: "" }, at: 1793702058097 },
+    { id: "e1793885219517idoc", leaf: "ab3", date: "2026-11-05", v: { reps: "240" }, at: 1793885219520 },
+    { id: "e179388539373618sq", leaf: "ab2", date: "2026-11-05", v: { reps: "30,30" }, at: 1793885393736 },
+    { id: "e1793885455753l1mb", leaf: "ab3", date: "2026-11-05", v: { reps: "5,4,2" }, at: 1793885455753 },
+    { id: "e1793885476680o3ey", leaf: "ab1", date: "2026-11-05", v: { mins: "1,1,1," }, at: 1793885476680 },
+    { id: "e1793885752366j69f", leaf: "up9", date: "2026-11-05", v: { weight: "14", reps: "12" }, at: 1793885752366 },
+    { id: "e17938862525983nz8", leaf: "up9", date: "2026-11-05", v: { weight: "14", reps: "12,12,15" }, at: 1793886252598 },
+    { id: "e17938868680620vri", leaf: "lo2w", date: "2026-11-05", v: { reps: "20,10" }, at: 1793886868062 },
+    { id: "e1793886887358id2z", leaf: "lo2b", date: "2026-11-05", v: { weight: "9,14,14", reps: "15,15,15" }, at: 1793886887358 },
+    { id: "e1793887072306z0mm", leaf: "lo2c", date: "2026-11-05", v: { reps: "12,12,12" }, at: 1793887072309 },
+    { id: "e1793887456273srp5", leaf: "up1", date: "2026-11-05", v: { weight: "20", reps: "9,9,10" }, at: 1793887456274 },
+    { id: "e1793887465498r6sv", leaf: "up8", date: "2026-11-05", v: { weight: "8", reps: "10,10,12" }, at: 1793887465498 },
+    { id: "e17938876370121gtf", leaf: "up3", date: "2026-11-05", v: { weight: "14", reps: "10,10,10" }, at: 1793887637012 },
+    { id: "e1793952993765lqui", leaf: "hm-long", date: "2026-11-06", v: { mins: "7.5" }, at: 1793952993765 },
+    { id: "e1793953641214iq7a", leaf: "gl-childhold", date: "2026-11-06", v: { mins: "10" }, at: 1793953641214 },
+    { id: "e179395378219764sj", leaf: "hq-sit", date: "2026-11-06", v: { mins: "1.25" }, at: 1793953782197 },
+    { id: "e17939539207237jrg", leaf: "hq-lunge", date: "2026-11-06", v: { mins: "2" }, at: 1793953920724 },
+    { id: "e1794478953849ibix", leaf: "mb-arch", date: "2026-11-12", v: { mins: "1,1,1" }, at: 1794478953849 },
+    { id: "e1794479214478ncuh", leaf: "hm-long", date: "2026-11-12", v: { mins: "3" }, at: 1794479214478 },
+    { id: "e1794479429564mvx5", leaf: "mb-pancake", date: "2026-11-12", v: { mins: "2" }, at: 1794479429564 },
+    { id: "e1794912499462wtig", leaf: "mb-sphinx", date: "2026-11-17", v: { mins: "4" }, at: 1794912499462 },
+    { id: "e17949127439773iqo", leaf: "mb-arch", date: "2026-11-17", v: { mins: "1,1,1" }, at: 1794912743977 },
+    { id: "e1794913375517qcyl", leaf: "gl-fig4", date: "2026-11-17", v: { mins: "1,1,3,3" }, at: 1794913375517 },
+    { id: "e17949142160408gtd", leaf: "hm-long", date: "2026-11-17", v: { mins: "7" }, at: 1794914216040 },
+    { id: "e1794914461304t8wp", leaf: "ih-frog", date: "2026-11-17", v: { mins: "3.25" }, at: 1794914461304 },
+    { id: "e17949146269370ie2", leaf: "cs-side", date: "2026-11-17", v: { mins: "2" }, at: 1794914626937 },
+    { id: "e1795164045338byq9", leaf: "up10", date: "2026-11-20", v: { reps: "10,10,10" }, at: 1795164045338 },
+    { id: "e1795164053894r6qq", leaf: "up4", date: "2026-11-20", v: { weight: "6", reps: "15,15,15" }, at: 1795164053894 },
+    { id: "e1795164063217m9n4", leaf: "up5", date: "2026-11-20", v: { weight: "2", reps: "12,12,12,12" }, at: 1795164063217 },
+    { id: "e1795164070120ccxi", leaf: "up6", date: "2026-11-20", v: { weight: "6", reps: "15,15,15,15" }, at: 1795164070120 },
+    { id: "e1795164952520xs0c", leaf: "up1", date: "2026-11-20", v: { weight: "20", reps: "10,10,10" }, at: 1795164952520 },
+    { id: "e1795164959089tbqw", leaf: "up8", date: "2026-11-20", v: { weight: "6", reps: "12,12,10" }, at: 1795164959089 },
+    { id: "e1795165594455yic9", leaf: "up9", date: "2026-11-20", v: { weight: "14", reps: "10,7" }, at: 1795165594455 },
+    { id: "e1795165599386lg1d", leaf: "up3", date: "2026-11-20", v: { weight: "14", reps: "10,7" }, at: 1795165599386 },
+    { id: "e1795165833792towq", leaf: "gl-child", date: "2026-11-20", v: { mins: "3" }, at: 1795165833792 },
+    { id: "e1795166140677lo6n", leaf: "gl-pigeon", date: "2026-11-20", v: { mins: "1,1,1,1," }, at: 1795166140677 },
+    { id: "e1795166297634fz6u", leaf: "hq-nordic", date: "2026-11-20", v: { mins: "0.5,0.5,0.35,0.35" }, at: 1795166297634 },
+    { id: "e17952682313425yrf", leaf: "cs-puppy", date: "2026-11-21", v: { mins: "1" }, at: 1795268231342 },
+    { id: "e1795338010401she2", leaf: "up12", date: "2026-11-22", v: { weight: "6", reps: "15,15,15" }, at: 1795338010401 },
+    { id: "e1795339127303c589", leaf: "up7", date: "2026-11-22", v: { reps: "20,20,20" }, at: 1795339127303 },
+    { id: "e1795339136236lb1r", leaf: "up11", date: "2026-11-22", v: { weight: "39", reps: "10,10,10" }, at: 1795339136236 },
+    { id: "e1795339143569p33r", leaf: "ab2", date: "2026-11-22", v: { reps: "30,30" }, at: 1795339143569 },
+    { id: "e1795339150104uvxy", leaf: "ab4", date: "2026-11-22", v: { reps: "5,5" }, at: 1795339150104 },
+    { id: "e1795339562493j0en", leaf: "lo3b", date: "2026-11-22", v: { reps: "120,120,62,62," }, at: 1795339562493 },
+    { id: "e1795339980713y3gw", leaf: "ab1", date: "2026-11-22", v: { mins: "1,1,1,1" }, at: 1795339980714 },
+    { id: "e17953404298267qlq", leaf: "lo3c", date: "2026-11-22", v: { reps: "10,6" }, at: 1795340429826 },
+    { id: "e1795340438979zv44", leaf: "lo1w", date: "2026-11-22", v: { reps: "1,1,1,1" }, at: 1795340438979 },
+    { id: "e1795340455179vndu", leaf: "mb-twist", date: "2026-11-22", v: { mins: "10,10" }, at: 1795340455179 }
   ];
 
   var entries = [];
@@ -371,6 +430,12 @@ try { if (navigator.storage && navigator.storage.persist) {
     return base;
   }
 
+  // split a comma list, dropping blanks left by a trailing or doubled comma
+  function parts(s) {
+    return String(s === undefined || s === null ? '' : s).split(',')
+      .map(function (x) { return x.trim(); })
+      .filter(function (x) { return x !== ''; });
+  }
   function nums(s) {
     return String(s || '').split(',').map(function (x) { return parseFloat(x.trim()); })
       .filter(function (n) { return !isNaN(n); });
@@ -407,7 +472,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (leaf.metric === 'hold') {
       var h = nums(minsOf(v));
       if (!h.length) return null;
-      return h.reduce(function (a, b) { return a + b; }, 0) + ' min held';
+      return (Math.round(h.reduce(function (a, b) { return a + b; }, 0) * 100) / 100) + ' min held';
     }
     if (leaf.metric === 'volume') { return (nums(v.count)[0] || 0) + ' total'; }
     if (leaf.metric === 'sends') { return sentOf(v) + ' of ' + triedOf(v) + ' sent'; }
@@ -443,16 +508,16 @@ try { if (navigator.storage && navigator.storage.persist) {
   }
 
   function raw(leaf, v) {
-    if (leaf.metric === 'times') return String(v.times).split(',').map(function (x) { return x.trim(); }).join(' / ');
+    if (leaf.metric === 'times') return parts(v.times).join(' / ');
     if (leaf.metric === 'volume') return v.count + ' \u00d7 ' + (v.grade || '\u2014');
     if (leaf.metric === 'attempts') return v.count + ' tries';
     if (leaf.metric === 'sends') return sentOf(v) + ' clean / ' + triedOf(v) + ' tried' +
       (v.grade ? ' \u00b7 ' + v.grade : '') + (v.note ? ' \u00b7 ' + v.note : '');
     if (leaf.metric === 'note') return (v.text || '').replace(/\s+/g, ' ').slice(0, 80) +
       ((v.text || '').length > 80 ? '\u2026' : '');
-    if (leaf.metric === 'reps') return v.reps;
+    if (leaf.metric === 'reps') return String(v.reps).replace(/[\s,]+$/, '');   // keep it as typed, bar a trailing comma
     if (leaf.metric === 'skill') return (v.skill || '?') + ' — ' + v.reps;
-    if (leaf.metric === 'hold') return String(minsOf(v)).split(',').map(function (x) { return x.trim() + 'm'; }).join(' / ');
+    if (leaf.metric === 'hold') return parts(minsOf(v)).map(function (x) { return x + 'm'; }).join(' / ');
     if (leaf.metric === 'weight') {
       if (nums(v.weight).length > 1) {
         return sets(v).map(function (s) {
