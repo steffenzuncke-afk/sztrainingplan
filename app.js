@@ -63,7 +63,8 @@ try { if (navigator.storage && navigator.storage.persist) {
         { id: 'pe', name: 'Power Endurance', target: 1, kind: 'pick', metricLabel: 'count per grade', children: [
           { id: 'pe-a', name: 'Circuit board', metric: 'volume', note: 'hard but not max' },
           { id: 'pe-d', name: 'AB 6b / 6b+ / 6c', metric: 'volume' },
-          { id: 'pe-e', name: 'Lead 6a+ / 6b / 6b+', metric: 'volume' },
+          { id: 'pe-e', name: 'Lead 6a+ / 6b / 6b+', metric: 'mix',
+            grades: ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'] },
           { id: 'pe-b', name: 'Traverse, both walls', metric: 'volume', retired: true },
           { id: 'pe-c', name: 'Boulders level 5', metric: 'volume', retired: true }
         ]},
@@ -360,7 +361,32 @@ try { if (navigator.storage && navigator.storage.persist) {
     { id: "e1795339980713y3gw", leaf: "ab1", date: "2026-11-22", v: { mins: "1,1,1,1" }, at: 1795339980714 },
     { id: "e17953404298267qlq", leaf: "lo3c", date: "2026-11-22", v: { reps: "10,6" }, at: 1795340429826 },
     { id: "e1795340438979zv44", leaf: "lo1w", date: "2026-11-22", v: { reps: "1,1,1,1" }, at: 1795340438979 },
-    { id: "e1795340455179vndu", leaf: "mb-twist", date: "2026-11-22", v: { mins: "10,10" }, at: 1795340455179 }
+    { id: "e1795340455179vndu", leaf: "mb-twist", date: "2026-11-22", v: { mins: "10,10" }, at: 1795340455179 },
+    { id: "e179536366080008c2", leaf: "rn-a", date: "2026-11-22", v: { distance: "4.52", time: "27.36", desc: "" }, at: 1795363660800 },
+    { id: "e1795532959067eowi", leaf: "lo3a", date: "2026-11-24", v: { reps: "10,10" }, at: 1795532959067 },
+    { id: "e1795533508976095f", leaf: "lo1a", date: "2026-11-24", v: { weight: "20,30,30,40", reps: "10,10,10,10" }, at: 1795533508976 },
+    { id: "e1795533527872wccj", leaf: "lo2w", date: "2026-11-24", v: { reps: "20,20" }, at: 1795533527872 },
+    { id: "e17955335355669uzw", leaf: "lo2c", date: "2026-11-24", v: { reps: "10,10,10" }, at: 1795533535566 },
+    { id: "e1795533869901fwbx", leaf: "wu-dh", date: "2026-11-24", v: { reps: "2" }, at: 1795533869901 },
+    { id: "e1795534666033zx4m", leaf: "lo2b", date: "2026-11-24", v: { weight: "7.9,10.2,12.5,14.7", reps: "10,10,10,14" }, at: 1795534666033 },
+    { id: "e1795534677240qoko", leaf: "lo1b", date: "2026-11-24", v: { reps: "10,10,14" }, at: 1795534677240 },
+    { id: "e17955351611410upw", leaf: "hb-sit", date: "2026-11-24", v: { mins: "5" }, at: 1795535161141 },
+    { id: "e1795535528358zgff", leaf: "cs-pray", date: "2026-11-24", v: { mins: "1" }, at: 1795535528358 },
+    { id: "e1795535534451hbkk", leaf: "cs-puppy", date: "2026-11-24", v: { mins: "1" }, at: 1795535534451 },
+    { id: "e1795535687389rfcw", leaf: "hq-lunge", date: "2026-11-24", v: { mins: "1,1" }, at: 1795535687389 },
+    { id: "e1795535863757lkb5", leaf: "mb-wheel", date: "2026-11-24", v: { mins: "0.1" }, at: 1795535863757 },
+    { id: "e1795719018053fuf1", leaf: "rn-b", date: "2026-11-26", v: { distance: "2.65", time: "16", desc: "" }, at: 1795719018053 },
+    { id: "e1795766754199s1mh", leaf: "ab4", date: "2026-11-27", v: { reps: "5,4" }, at: 1795766754199 },
+    { id: "e1795766967888pfi4", leaf: "ab2", date: "2026-11-27", v: { reps: "30,30,20" }, at: 1795766967888 },
+    { id: "e179576721625797tc", leaf: "ab1", date: "2026-11-27", v: { mins: "1,1" }, at: 1795767216257 },
+    { id: "e1795768161899o0dh", leaf: "ih-vwall", date: "2026-11-27", v: { mins: "4" }, at: 1795768161899 },
+    { id: "e1795768392397ihrr", leaf: "gl-childhold", date: "2026-11-27", v: { mins: "3.5" }, at: 1795768392397 },
+    { id: "e1795768538445xlbm", leaf: "gl-fig4", date: "2026-11-27", v: { mins: "1,1" }, at: 1795768538445 },
+    { id: "e1795868480497tw4l", leaf: "rn-a", date: "2026-11-28", v: { distance: "6.52", time: "38.34", desc: "" }, at: 1795868480497 },
+    { id: "e1795962967136ejpf", leaf: "wu-skill", date: "2026-11-29", v: { skill: "Falling practise", reps: "4" }, at: 1795962967136 },
+    { id: "e1795967860546k4de", leaf: "up1", date: "2026-11-29", v: { weight: "18", reps: "12,12,12,12" }, at: 1795967860547 },
+    { id: "e17959678690863gw2", leaf: "up8", date: "2026-11-29", v: { weight: "8", reps: "10,10,10,10" }, at: 1795967869086 },
+    { id: "e1795968568262edga", leaf: "up9", date: "2026-11-29", v: { weight: "16", reps: "10,10,15" }, at: 1795968568262 }
   ];
 
   var entries = [];
@@ -436,6 +462,51 @@ try { if (navigator.storage && navigator.storage.persist) {
       .map(function (x) { return x.trim(); })
       .filter(function (x) { return x !== ''; });
   }
+  // A session is counts per grade — "6a:1,6b:3" — plus how many of those were falls.
+  // An older entry is one count at one grade; it reads as a session of one grade.
+  var GRADES_DEFAULT = ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'];
+  function gradesOf(leaf) { return leaf.grades || GRADES_DEFAULT; }
+  function countMap(str) {
+    var got = {};
+    String(str || '').split(',').forEach(function (part) {
+      var bit = part.split(':');
+      if (bit.length === 2) { var n = parseInt(bit[1], 10); if (n > 0) got[bit[0].trim()] = n; }
+    });
+    return got;
+  }
+  function mapStr(got, order) {
+    return order.filter(function (g) { return got[g] > 0; })
+      .map(function (g) { return g + ':' + got[g]; }).join(',');
+  }
+  function mixOf(leaf, v) {
+    var got = countMap(v && v.mix), fell = countMap(v && v.fell);
+    if (!v || (!v.mix && v.count && v.grade)) {        // the old one-grade shape
+      var legacy = parseInt(v && v.count, 10);
+      if (legacy > 0) got[String(v.grade).trim()] = legacy;
+    }
+    var known = gradesOf(leaf);
+    var extra = Object.keys(got).filter(function (g) { return known.indexOf(g) < 0; });
+    return known.concat(extra).map(function (g) {
+      var n = got[g] || 0, f = Math.min(n, fell[g] || 0);
+      return { g: g, n: n, fell: f, clean: n - f };
+    });
+  }
+  function mixTotal(leaf, v) {
+    return mixOf(leaf, v).reduce(function (a, x) { return a + x.n; }, 0);
+  }
+  function mixFalls(leaf, v) {
+    return mixOf(leaf, v).reduce(function (a, x) { return a + x.fell; }, 0);
+  }
+  function mixTop(leaf, v) {
+    var hit = mixOf(leaf, v).filter(function (x) { return x.n; });
+    return hit.length ? hit[hit.length - 1].g : null;
+  }
+  function mixColour(leaf, g) {
+    var all = gradesOf(leaf), i = all.indexOf(g);
+    if (i < 0) i = all.length - 1;
+    var step = all.length < 2 ? 7 : 1 + Math.round(i * 6 / (all.length - 1));
+    return 'var(--g' + Math.max(1, Math.min(7, step)) + ')';
+  }
   function nums(s) {
     return String(s || '').split(',').map(function (x) { return parseFloat(x.trim()); })
       .filter(function (n) { return !isNaN(n); });
@@ -464,7 +535,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     }
     if (leaf.metric === 'weight') {
       var vl = volumeLoad(v);
-      if (vl) return vl + ' kg lifted';
+      if (vl) return (Math.round(vl * 100) / 100) + ' kg lifted';   // decimal plates, so round
       // bodyweight, or logged before this exercise took a weight
       var rr = nums(v.reps);
       return rr.length ? rr.reduce(function (a, b) { return a + b; }, 0) + ' reps' : null;
@@ -475,6 +546,7 @@ try { if (navigator.storage && navigator.storage.persist) {
       return (Math.round(h.reduce(function (a, b) { return a + b; }, 0) * 100) / 100) + ' min held';
     }
     if (leaf.metric === 'volume') { return (nums(v.count)[0] || 0) + ' total'; }
+    if (leaf.metric === 'mix') { var mt = mixTotal(leaf, v); return mt + ' climb' + (mt === 1 ? '' : 's'); }
     if (leaf.metric === 'sends') { return sentOf(v) + ' of ' + triedOf(v) + ' sent'; }
     if (leaf.metric === 'attempts') { return (nums(v.count)[0] || 0) + ' tries'; }
     return null;
@@ -510,6 +582,12 @@ try { if (navigator.storage && navigator.storage.persist) {
   function raw(leaf, v) {
     if (leaf.metric === 'times') return parts(v.times).join(' / ');
     if (leaf.metric === 'volume') return v.count + ' \u00d7 ' + (v.grade || '\u2014');
+    if (leaf.metric === 'mix') {
+      var bits = mixOf(leaf, v).filter(function (x) { return x.n; }).reverse()
+        .map(function (x) { return x.n + '\u00d7' + x.g; });
+      var f = mixFalls(leaf, v);
+      return (bits.length ? bits.join(', ') : '\u2014') + (f ? ' \u00b7 ' + f + ' fell' : '');
+    }
     if (leaf.metric === 'attempts') return v.count + ' tries';
     if (leaf.metric === 'sends') return sentOf(v) + ' clean / ' + triedOf(v) + ' tried' +
       (v.grade ? ' \u00b7 ' + v.grade : '') + (v.note ? ' \u00b7 ' + v.note : '');
@@ -544,6 +622,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (mt === 'skill') return (v.skill || '?') + ' \u00b7 ' + sum(v.reps);
     if (mt === 'hold') return sum(minsOf(v)) + ' min';
     if (mt === 'volume') return v.count + ' \u00d7 ' + (v.grade || '\u2014');
+    if (mt === 'mix') return mixTotal(leaf, v) + ' climbs';
     if (mt === 'attempts') return v.count + ' tries';
     if (mt === 'sends') return sentOf(v) + '/' + triedOf(v);
     if (mt === 'note') return 'logged';
@@ -624,9 +703,71 @@ try { if (navigator.storage && navigator.storage.persist) {
     return h + '</div>';
   }
 
+  // What beats last time: one more climb, or the same number done harder.
+  function mixTarget(leaf, v) {
+    var rows = mixOf(leaf, v), all = gradesOf(leaf);
+    var top = mixTop(leaf, v), n = mixTotal(leaf, v);
+    if (!n) return 'Anything at all beats a blank.';
+    var harder = all[all.indexOf(top) + 1];
+    var lowest = rows.filter(function (x) { return x.n; })[0];
+    var out = 'One more anywhere beats it on volume.';
+    if (harder) out += ' Or the same ' + n + ' with a ' + lowest.g + ' swapped for a ' + harder + '.';
+    else out += ' Or the same ' + n + ' with a ' + lowest.g + ' swapped for another ' + top + '.';
+    return out;
+  }
+
+  // one row of the grid: a dot per climb, hollow if it was a fall
+  function mixRow(leaf, v) {
+    return gradesOf(leaf).map(function (g) {
+      var hit = mixOf(leaf, v).filter(function (x) { return x.g === g; })[0] || { clean: 0, fell: 0 };
+      var col = mixColour(leaf, g), out = '';
+      for (var i = 0; i < hit.clean; i++) out += '<span class="dgd" style="background:' + col + '"></span>';
+      for (var j = 0; j < hit.fell; j++) out += '<span class="dgd hollow" style="color:' + col + '"></span>';
+      return '<span class="dgc">' + out + '</span>';
+    }).join('');
+  }
+
+  function mixProgress(leaf) {
+    var es = entriesFor(leaf.id);                 // newest first
+    var last = es[0], n = mixTotal(leaf, last.v), top = mixTop(leaf, last.v);
+    var cols = gradesOf(leaf).length;
+    var style = 'grid-template-columns:46px repeat(' + cols + ',1fr)';
+    var shown = state.mixAll ? es : es.slice(0, 5);
+
+    var h = '<div class="prog">';
+
+    // what to aim at, read before anything else
+    h += '<div class="mx-aim"><div class="mx-aim-a">Last time: ' + n + ' climb' +
+      (n === 1 ? '' : 's') + (top ? ', up to ' + esc(top) : '') + '</div>' +
+      '<div class="mx-aim-b">' + esc(mixTarget(leaf, last.v)) + '</div></div>';
+
+    // then the grid itself
+    h += '<div class="dg"><div class="dgh" style="' + style + '"><span></span>' +
+      gradesOf(leaf).map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>';
+    h += shown.map(function (e) {
+      return '<div class="dgr" style="' + style + '"><span class="dgt">' + esc(shortDate(e.date)) +
+        '</span>' + mixRow(leaf, e.v) + '</div>';
+    }).join('');
+    h += '</div>';
+
+    if (es.length > 5) {
+      h += '<button class="mx-more" id="mixmore">' +
+        (state.mixAll ? 'Show the last 5 only' : 'Show all ' + es.length + ' sessions') + '</button>';
+    }
+
+    h += '<div class="mx-key"><span class="dgd" style="background:var(--g5)"></span>clean' +
+      '<span class="dgd hollow" style="color:var(--g5);margin-left:14px"></span>fell or took</div>';
+
+    h += '<div class="prog-line">' + es.length + ' session' + (es.length === 1 ? '' : 's') +
+      ' \u00b7 <b>' + es.reduce(function (a, e) { return a + mixTotal(leaf, e.v); }, 0) +
+      '</b> climbs in all</div>';
+    return h + '</div>';
+  }
+
   function progress(leaf) {
     var es = entriesFor(leaf.id);
     if (!es.length) return '';
+    if (leaf.metric === 'mix') return mixProgress(leaf);
     if (leaf.metric === 'run' && es.length > 1) return runProgress(leaf);
     var h = '<div class="prog">';
     var sv = spark(leaf, 220, 34);
@@ -690,6 +831,10 @@ try { if (navigator.storage && navigator.storage.persist) {
       return r + (d && s ? ' \u00b7 ' + fmtMin(s) + ' \u00b7 ' + d + 'km' : '');
     }
     if (!t) return r;
+    if (leaf.metric === 'mix') {
+      var n = mixTotal(leaf, e.v);
+      return n + ' climb' + (n === 1 ? '' : 's') + (r === '\u2014' ? '' : ' \u00b7 ' + r);
+    }
     if (leaf.metric === 'volume' || leaf.metric === 'attempts' ||
         leaf.metric === 'sends' || leaf.metric === 'note') return r;
     var multi = (leaf.metric === 'weight' ? sets(e.v).length :
@@ -702,6 +847,10 @@ try { if (navigator.storage && navigator.storage.persist) {
     var v = e.v;
     if (leaf.metric === 'times') return String(v.times || '').split(',').reduce(function (a, x) { return x.trim() ? a + secs(x) : a; }, 0);
     if (leaf.metric === 'volume' || leaf.metric === 'attempts') return nums(v.count)[0] || 0;
+    if (leaf.metric === 'mix') {
+      var top = mixTop(leaf, v);
+      return (top ? gradesOf(leaf).indexOf(top) + 1 : 0) * 1000 + mixTotal(leaf, v);
+    }
     if (leaf.metric === 'sends') return sentOf(v) * 1000 + triedOf(v);
     if (leaf.metric === 'note') return 0;
     if (leaf.metric === 'reps' || leaf.metric === 'skill') return nums(v.reps).reduce(function (a, b) { return a + b; }, 0);
@@ -965,7 +1114,11 @@ try { if (navigator.storage && navigator.storage.persist) {
       (diag.keys.length ? diag.keys.map(esc).join('<br>') : 'none found \u2014 this is the telling bit') + '</div>';
     h += '<div class="section">Export \u2014 keep a copy somewhere that is not this app</div>';
     h += '<textarea id="exp" readonly>' + esc(JSON.stringify(entries)) + '</textarea>';
-    h += '<button class="btn ghost" id="copy">Copy it</button>';
+    h += '<div class="btnrow">' +
+      '<button class="btn ghost" id="download">Download file</button>' +
+      '<button class="btn ghost" id="copy">Copy it</button></div>';
+    h += '<div class="hint">Download gives you a .json file \u2014 use that for a full backup or to ' +
+      'send on. Copying puts the same thing on the clipboard, but a long paste can get cut short.</div>';
     h += '<div class="section">Import</div>';
     h += '<textarea id="imp" placeholder="Paste an export here"></textarea>';
     h += '<button class="btn ghost" id="doimport">Merge it in</button>';
@@ -1063,6 +1216,23 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (m === 'times') return '<div class="field"><label>Time on wall, one per lap</label><input id="f-times" inputmode="decimal" placeholder="8.20, 5.20, 3.30"><div class="total" id="live"></div><div class="hint">Minutes and seconds, as you write them in the doc.</div></div>';
     if (m === 'volume') return '<div class="field"><label>How many</label><input id="f-count" inputmode="numeric" placeholder="7"></div>' +
       '<div class="field"><label>Grade</label><input id="f-grade" placeholder="6b+"></div>';
+    if (m === 'mix') {
+      return '<div class="field"><label>Tap to add a climb</label><div class="mix">' +
+        gradesOf(leaf).map(function (g) {
+          var c = mixColour(leaf, g);
+          return '<div class="mix-row" data-grade="' + esc(g) + '" data-clean="0" data-fell="0">' +
+            '<span class="mix-g">' + esc(g) + '</span>' +
+            '<span class="mix-dots"></span>' +
+            '<button type="button" class="mix-add" data-kind="clean" style="color:' + c + '"' +
+              ' aria-label="add a clean ' + esc(g) + '"><i style="background:' + c + '"></i></button>' +
+            '<button type="button" class="mix-add" data-kind="fell" style="color:' + c + '"' +
+              ' aria-label="add a ' + esc(g) + ' you fell on"><i class="hollow"></i></button>' +
+            '</div>';
+        }).join('') + '</div>' +
+        '<div class="hint">Left button for clean, right one if you fell or took. ' +
+        'Tap a dot to take it off again.</div>' +
+        '<div class="total" id="live"></div></div>';
+    }
     if (m === 'attempts') return '<div class="field"><label>Good attempts</label><input id="f-count" inputmode="numeric" placeholder="10"></div>';
     if (m === 'sends') return '<div class="pair">' +
       '<div class="field"><label>Sent clean</label><input id="f-sent" inputmode="numeric" placeholder="0"></div>' +
@@ -1104,6 +1274,20 @@ try { if (navigator.storage && navigator.storage.persist) {
     var m = leaf.metric, v = {};
     if (m === 'times') { v.times = g('f-times'); if (!v.times) return null; }
     else if (m === 'volume') { v.count = g('f-count'); v.grade = g('f-grade'); if (!v.count) return null; }
+    else if (m === 'mix') {
+      var all = {}, fell = {};
+      document.querySelectorAll('.mix-row').forEach(function (row) {
+        var g = row.getAttribute('data-grade');
+        var c = parseInt(row.getAttribute('data-clean'), 10) || 0;
+        var f = parseInt(row.getAttribute('data-fell'), 10) || 0;
+        if (c + f > 0) all[g] = c + f;
+        if (f > 0) fell[g] = f;
+      });
+      var order = gradesOf(leaf);
+      if (!Object.keys(all).length) return null;
+      v.mix = mapStr(all, order);
+      if (Object.keys(fell).length) v.fell = mapStr(fell, order);
+    }
     else if (m === 'attempts') { v.count = g('f-count'); if (!v.count) return null; }
     else if (m === 'sends') {
       v.sent = g('f-sent') || '0'; v.tried = g('f-tried');
@@ -1440,6 +1624,56 @@ try { if (navigator.storage && navigator.storage.persist) {
         }, function () { copy.textContent = 'Select the text above and copy by hand'; });
       } else copy.textContent = done ? 'Copied' : 'Select the text above and copy by hand';
     };
+    var dl = document.getElementById('download');
+    if (dl) dl.onclick = function () {
+      try {
+        var blob = new Blob([JSON.stringify(entries)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'training-export-' + dstr(new Date()) + '.json';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        dl.textContent = 'Saved ' + entries.length + ' entries';
+      } catch (err) {
+        dl.textContent = 'Could not save a file \u2014 use Copy it instead';
+      }
+    };
+    function paintMix() {
+      var all = 0, top = null;
+      document.querySelectorAll('.mix-row').forEach(function (row) {
+        var c = parseInt(row.getAttribute('data-clean'), 10) || 0;
+        var f = parseInt(row.getAttribute('data-fell'), 10) || 0;
+        var col = row.querySelector('.mix-add').style.color, out = '';
+        for (var i = 0; i < c; i++) out += '<button type="button" class="mix-dot" data-kind="clean"' +
+          ' style="background:' + col + '" aria-label="remove a clean one"></button>';
+        for (var j = 0; j < f; j++) out += '<button type="button" class="mix-dot hollow" data-kind="fell"' +
+          ' style="color:' + col + '" aria-label="remove a fallen one"></button>';
+        row.querySelector('.mix-dots').innerHTML = out;
+        row.className = 'mix-row' + (c + f ? ' on' : '');
+        all += c + f;
+        if (c + f) top = row.getAttribute('data-grade');
+      });
+      var live = document.getElementById('live');
+      if (live) live.textContent = all
+        ? all + ' climb' + (all === 1 ? '' : 's') + (top ? ', up to ' + top : '') : '';
+    }
+    var more = document.getElementById('mixmore');
+    if (more) more.onclick = function () { state.mixAll = !state.mixAll; render(); };
+    var mixWrap = document.querySelector('.mix');
+    if (mixWrap) {
+      mixWrap.onclick = function (ev) {
+        var add = ev.target.closest('.mix-add'), dot = ev.target.closest('.mix-dot');
+        var hit = add || dot;
+        if (!hit) return;
+        var row = hit.closest('.mix-row'), key = 'data-' + hit.getAttribute('data-kind');
+        var n = parseInt(row.getAttribute(key), 10) || 0;
+        row.setAttribute(key, Math.max(0, n + (add ? 1 : -1)));
+        buzz(add ? 12 : 8);
+        paintMix();
+      };
+      paintMix();
+    }
     var imp = document.getElementById('doimport');
     if (imp) imp.onclick = async function () {
       var ta = document.getElementById('imp');
