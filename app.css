@@ -98,6 +98,15 @@
 .mix-add:active { background: var(--accent-dim); border-color: var(--accent); }
 .mix-add i { width: 17px; height: 17px; border-radius: 50%; display: block; }
 .mix-add i.hollow { box-shadow: inset 0 0 0 2.5px currentColor; }
+.hist .hrow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  background: var(--hi); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 12px; margin-bottom: 6px; min-height: 48px; color: var(--text); font-size: 14px; }
+.hist .hrow:active { border-color: var(--accent); }
+.hrow-w { color: var(--dim); font-size: 13px; white-space: nowrap; flex: none; min-width: 84px; }
+.hrow-v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.hrow-e { color: var(--accent); font-size: 13px; flex: none; }
+.btn.danger { color: #E8705A; border-color: #5A3028; }
+.btn.danger.armed { background: #5A3028; color: #FFE4DE; }
 .btnrow { display: flex; gap: 10px; }
 .btnrow .btn { flex: 1; }
 .prog-chart + .prog-chart { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }

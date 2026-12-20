@@ -45,18 +45,14 @@ try { if (navigator.storage && navigator.storage.persist) {
     climbing: {
       name: 'Climbing', colour: 'var(--climb)',
       blocks: [
-        { id: 'c1', name: 'Deadhangs + Light FB / Carry', target: 1, kind: 'all', children: [
+        { id: 'c1', name: 'Warm Up', target: 1, kind: 'pick', children: [
           { id: 'wu-dh', name: 'Deadhangs 30/30', metric: 'reps', unit: 'hangs', timer: { work: 30, rest: 30, reps: 8, sets: 1, setRest: 0 } },
-          { id: 'wu-fbc', name: 'FB carry', metric: 'reps', unit: 'carries', timer: { work: 10, rest: 15, reps: 6, sets: 1, setRest: 0 } }
-        ]},
-        { id: 'c2', name: 'FB 7:33 + Alt Arms', target: 1, kind: 'all', children: [
+          { id: 'wu-fbc', name: 'FB carry', metric: 'reps', unit: 'carries', timer: { work: 10, rest: 15, reps: 6, sets: 1, setRest: 0 } },
           { id: 'wu-fb', name: 'FB 7on, 33off, 3m rest', metric: 'reps', unit: 'hangs', timer: { work: 7, rest: 33, reps: 8, sets: 3, setRest: 180 } },
-          { id: 'wu-alt', name: 'Alt Arms', metric: 'reps', unit: 'hangs' }
-        ]},
-        { id: 'c3', name: 'Warmup while training a skill', target: 1, kind: 'all', children: [
+          { id: 'wu-alt', name: 'Alt Arms', metric: 'reps', unit: 'hangs' },
           { id: 'wu-skill', name: 'Skill', metric: 'skill', unit: 'goes', note: 'heel, toe, flag, inside flag — or add your own' }
         ]},
-        { id: 'end', name: 'Volume Endurance', target: 1, kind: 'pick', metricLabel: 'time on wall', children: [
+        { id: 'end', name: 'Light Endurance', target: 1, kind: 'pick', metricLabel: 'time on wall', children: [
           { id: 'end-a', name: 'Traverse Wall 3, 2, 1', metric: 'times' },
           { id: 'end-b', name: 'AB Super Light - Rainbow', metric: 'times' }
         ]},
@@ -190,7 +186,8 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'out-f', name: 'Outdoor climb - number of falls', metric: 'reps', unit: 'falls' },
           { id: 'out-log', name: 'Outdoor climb - simple text log', metric: 'note', note: 'what happened, how it felt' },
           { id: 'fun-hand', name: 'Handstand practise', metric: 'note', note: 'how it went' },
-          { id: 'fun-jaw', name: 'Jaw work', metric: 'hold' }
+          { id: 'fun-jaw', name: 'Jaw work', metric: 'hold' },
+          { id: 'fun-breath', name: 'Breath holds', metric: 'hold' }
         ]}
       ]
     }
@@ -965,6 +962,51 @@ try { if (navigator.storage && navigator.storage.persist) {
     return wrote;
   }
 
+  function entryById(id) {
+    for (var i = 0; i < entries.length; i++) if (entries[i].id === id) return entries[i];
+    return null;
+  }
+  async function updateEntry(id, v, date) {
+    var e = entryById(id);
+    if (!e) return false;
+    e.v = v;
+    if (date) e.date = date;
+    var wrote = await safeSet(STORE, JSON.stringify(entries));
+    diag.lastWrite = wrote ? 'ok' : 'failed';
+    return wrote;
+  }
+  async function removeEntry(id) {
+    var before = entries.length;
+    entries = entries.filter(function (e) { return e.id !== id; });
+    if (entries.length === before) return false;
+    var wrote = await safeSet(STORE, JSON.stringify(entries));
+    diag.lastWrite = wrote ? 'ok' : 'failed';
+    return wrote;
+  }
+
+  // put a logged entry back into the form, so it can be changed
+  function fillFields(leaf, v) {
+    var set = function (id, val) {
+      var el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.value = val;
+    };
+    var m = leaf.metric;
+    if (m === 'mix') {
+      var rows = mixOf(leaf, v);
+      document.querySelectorAll('.mix-row').forEach(function (row) {
+        var hit = rows.filter(function (x) { return x.g === row.getAttribute('data-grade'); })[0];
+        row.setAttribute('data-clean', hit ? hit.clean : 0);
+        row.setAttribute('data-fell', hit ? hit.fell : 0);
+      });
+      return;
+    }
+    set('f-times', v.times); set('f-count', v.count); set('f-grade', v.grade);
+    set('f-sent', v.sent); set('f-tried', v.tried); set('f-note', v.note);
+    set('f-text', v.text); set('f-reps', v.reps); set('f-weight', v.weight);
+    set('f-mins', minsOf(v)); set('f-skill', v.skill);
+    set('f-distance', v.distance); set('f-time', v.time); set('f-desc', v.desc);
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -1321,14 +1363,26 @@ try { if (navigator.storage && navigator.storage.persist) {
     h += fieldsFor(leaf);
     h += '<div class="when"><label for="f-date">When</label>' +
       '<input type="date" id="f-date" value="' + dstr(today()) + '" max="' + dstr(today()) + '"></div>';
-    h += '<button class="btn" id="save">Log it</button>';
+    if (state.editing) {
+      h += '<button class="btn" id="save">Save the change</button>';
+      h += '<div class="btnrow" style="padding-top:10px">' +
+        '<button class="btn ghost" id="cancel">Cancel</button>' +
+        '<button class="btn ghost danger" id="del">Delete it</button></div>';
+    } else {
+      h += '<button class="btn" id="save">Log it</button>';
+    }
     h += '<div id="err" class="hint" style="color:#F0883E"></div>';
     h += timerHTML(leaf);
-    var hist = entriesFor(leaf.id).slice(1, 5);
+    var hist = entriesFor(leaf.id).slice(0, 6);
     if (hist.length) {
-      h += '<div class="section">Before that</div><div class="hist">' + hist.map(function (e) {
-        return daysSince(e.date) + ' days ago &nbsp; <span>' + esc(describe(leaf, e)) + '</span>';
-      }).join('<br>') + '</div>';
+      h += '<div class="section">Logged so far</div><div class="hist">' + hist.map(function (e) {
+        var back = daysSince(e.date);
+        var when = back === 0 ? 'today' : back === 1 ? 'yesterday' : back + ' days ago';
+        return '<button class="hrow" data-entry="' + esc(e.id) + '">' +
+          '<span class="hrow-w">' + when + '</span>' +
+          '<span class="hrow-v">' + esc(describe(leaf, e)) + '</span>' +
+          '<span class="hrow-e">Edit</span></button>';
+      }).join('') + '</div><div class="hint">Tap one to change it or take it off.</div>';
     }
     return h;
   }
@@ -1543,7 +1597,7 @@ try { if (navigator.storage && navigator.storage.persist) {
         }
         else if (go === 'intent-edit') { state.view = 'intent'; }
         else if (go === 'list') { state.block = btn.getAttribute('data-block'); state.view = 'list'; }
-        else if (go === 'entry') { state.leaf = btn.getAttribute('data-leaf'); state.cal = false; state.view = 'entry'; }
+        else if (go === 'entry') { state.leaf = btn.getAttribute('data-leaf'); state.cal = false; state.view = 'entry'; state.editing = null; state.delArm = false; }
         else if (go === 'data') { state.view = 'data'; }
         render();
       };
@@ -1588,6 +1642,32 @@ try { if (navigator.storage && navigator.storage.persist) {
       var w = document.getElementById('newskill');
       if (w) w.style.display = sk.value === '__new' ? 'block' : 'none';
     };
+    document.querySelectorAll('[data-entry]').forEach(function (row) {
+      row.onclick = function () {
+        state.editing = row.getAttribute('data-entry');
+        state.delArm = false;
+        render();
+      };
+    });
+    var cancel = document.getElementById('cancel');
+    if (cancel) cancel.onclick = function () {
+      state.editing = null; state.delArm = false; render();
+    };
+    var del = document.getElementById('del');
+    if (del) del.onclick = async function () {
+      if (!state.delArm) {                       // one tap arms it, the next does it
+        state.delArm = true;
+        del.textContent = 'Tap again to delete';
+        del.className = 'btn ghost danger armed';
+        return;
+      }
+      var leaf = leafById(state.leaf), gone = entryById(state.editing);
+      var what = gone ? describe(leaf, gone) : '';
+      var wrote = await removeEntry(state.editing);
+      state.editing = null; state.delArm = false;
+      state.toast = wrote ? 'Deleted \u00b7 ' + what : 'Could not delete \u2014 the write failed';
+      render();
+    };
     var save = document.getElementById('save');
     if (save) save.onclick = async function () {
       var leaf = leafById(state.leaf);
@@ -1598,12 +1678,15 @@ try { if (navigator.storage && navigator.storage.persist) {
       var de = document.getElementById('f-date');
       var when = de && de.value ? de.value : dstr(today());
       if (when > dstr(today())) when = dstr(today());
-      var wrote = await addEntry(leaf.id, v, when);
+      var editing = state.editing;
+      var wrote = editing ? await updateEntry(editing, v, when) : await addEntry(leaf.id, v, when);
       var back = daysSince(when);
       if (!wrote) {
         err.textContent = 'Saved on screen but the write failed. Do not close this \u2014 go to Data and export a copy first.';
       }
-      state.toast = 'Logged \u00b7 ' + describe(leaf, entriesFor(leaf.id)[0]) +
+      state.editing = null;
+      state.toast = (editing ? 'Changed \u00b7 ' : 'Logged \u00b7 ') +
+        describe(leaf, editing ? entryById(editing) : entriesFor(leaf.id)[0]) +
         (back > 0 ? ' \u00b7 ' + (back === 1 ? 'yesterday' : back + ' days ago') : '');
       state.cal = DISC[leaf.id] === 'climbing' && back === 0;
       state.view = 'list';
@@ -1660,6 +1743,16 @@ try { if (navigator.storage && navigator.storage.persist) {
     }
     var more = document.getElementById('mixmore');
     if (more) more.onclick = function () { state.mixAll = !state.mixAll; render(); };
+    if (state.editing) {
+      var ed = entryById(state.editing);
+      if (ed) {
+        fillFields(leafById(state.leaf), ed.v);
+        var dd = document.getElementById('f-date');
+        if (dd) dd.value = ed.date;
+      } else {
+        state.editing = null;
+      }
+    }
     var mixWrap = document.querySelector('.mix');
     if (mixWrap) {
       mixWrap.onclick = function (ev) {
