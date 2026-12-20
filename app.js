@@ -45,29 +45,29 @@ try { if (navigator.storage && navigator.storage.persist) {
     climbing: {
       name: 'Climbing', colour: 'var(--climb)',
       blocks: [
-        { id: 'c1', name: 'Warm Up', target: 1, kind: 'pick', children: [
+        { id: 'c1', name: 'Climbing Training', target: 1, kind: 'pick', children: [
           { id: 'wu-dh', name: 'Deadhangs 30/30', metric: 'reps', unit: 'hangs', timer: { work: 30, rest: 30, reps: 8, sets: 1, setRest: 0 } },
-          { id: 'wu-fbc', name: 'FB carry', metric: 'reps', unit: 'carries', timer: { work: 10, rest: 15, reps: 6, sets: 1, setRest: 0 } },
-          { id: 'wu-fb', name: 'FB 7on, 33off, 3m rest', metric: 'reps', unit: 'hangs', timer: { work: 7, rest: 33, reps: 8, sets: 3, setRest: 180 } },
+          { id: 'wu-fbc', name: 'FB Carry', metric: 'reps', unit: 'carries', timer: { work: 10, rest: 15, reps: 6, sets: 1, setRest: 0 } },
+          { id: 'wu-fb', name: 'FB 7on, 33off, 3m Rest', metric: 'reps', unit: 'hangs', timer: { work: 7, rest: 33, reps: 8, sets: 3, setRest: 180 } },
           { id: 'wu-alt', name: 'Alt Arms', metric: 'reps', unit: 'hangs' },
           { id: 'wu-skill', name: 'Skill', metric: 'skill', unit: 'goes', note: 'heel, toe, flag, inside flag — or add your own' }
+        ]},
+        { id: 'pe', name: 'Power Endurance', target: 1, kind: 'pick', metricLabel: 'count per grade', children: [
+          { id: 'pe-e', name: 'Lead', metric: 'mix',
+            grades: ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'] },
+          { id: 'pe-d', name: 'AutoBelay', metric: 'volume' },
+          { id: 'pe-a', name: 'Circuit Board', metric: 'volume', note: 'hard but not max' },
+          { id: 'pe-b', name: 'Traverse, Both Walls', metric: 'volume', retired: true },
+          { id: 'pe-c', name: 'Boulders Level 5', metric: 'volume', retired: true }
+        ]},
+        { id: 'sk', name: 'Max Skill', target: 1, kind: 'pick', metricLabel: 'sent vs tried', children: [
+          { id: 'sk-a', name: 'Boulder 6 / 7', metric: 'sends' },
+          { id: 'sk-b', name: 'Lead 7a & +', metric: 'sends' },
+          { id: 'sk-c', name: 'AB 7a & +', metric: 'sends' }
         ]},
         { id: 'end', name: 'Light Endurance', target: 1, kind: 'pick', metricLabel: 'time on wall', children: [
           { id: 'end-a', name: 'Traverse Wall 3, 2, 1', metric: 'times' },
           { id: 'end-b', name: 'AB Super Light - Rainbow', metric: 'times' }
-        ]},
-        { id: 'pe', name: 'Power Endurance', target: 1, kind: 'pick', metricLabel: 'count per grade', children: [
-          { id: 'pe-a', name: 'Circuit board', metric: 'volume', note: 'hard but not max' },
-          { id: 'pe-d', name: 'AB 6b / 6b+ / 6c', metric: 'volume' },
-          { id: 'pe-e', name: 'Lead 6a+ / 6b / 6b+', metric: 'mix',
-            grades: ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'] },
-          { id: 'pe-b', name: 'Traverse, both walls', metric: 'volume', retired: true },
-          { id: 'pe-c', name: 'Boulders level 5', metric: 'volume', retired: true }
-        ]},
-        { id: 'sk', name: 'Pushing Max Skill - number of good attempts', target: 1, kind: 'pick', metricLabel: 'sent vs tried', children: [
-          { id: 'sk-a', name: 'Boulder 6 / 7', metric: 'sends' },
-          { id: 'sk-b', name: 'Lead 7a & +', metric: 'sends' },
-          { id: 'sk-c', name: 'AB 7a & +', metric: 'sends' }
         ]}
       ]
     },
@@ -75,44 +75,44 @@ try { if (navigator.storage && navigator.storage.persist) {
       name: 'Gym', colour: 'var(--gym)',
       blocks: [
         { id: 'ab', name: 'Ab Flow', target: 2, kind: 'all', children: [
-          { id: 'ab2', name: 'Bird dogs', metric: 'reps', unit: 'reps' },
-          { id: 'ab1', name: 'Lying down leg raise', metric: 'hold', note: 'flat back, pelvic tilt — play with leg positions' },
-          { id: 'ab4', name: 'Hanging leg raise', metric: 'reps', unit: 'reps' },
-          { id: 'ab3', name: 'L-sit hold', metric: 'reps', unit: 'seconds' }
+          { id: 'ab2', name: 'Bird Dogs', metric: 'reps', unit: 'reps' },
+          { id: 'ab1', name: 'Lying Down Leg Raise', metric: 'hold', note: 'flat back, pelvic tilt — play with leg positions' },
+          { id: 'ab4', name: 'Hanging Leg Raise', metric: 'reps', unit: 'reps' },
+          { id: 'ab3', name: 'L-sit Hold', metric: 'reps', unit: 'seconds' }
         ]},
         { id: 'gm', name: 'Lower - Good Mornings', target: 1, kind: 'all', children: [
-          { id: 'lo3a', name: 'Hip ins and outs', metric: 'reps', unit: 'reps', note: 'warmup — cross over, cable, mat or band' },
-          { id: 'lo1a', name: 'Single leg good mornings', metric: 'weight', note: 'crux — or deadlift' },
-          { id: 'lo1b', name: 'Hip bench step down', metric: 'reps', unit: 'reps', note: 'combo' }
+          { id: 'lo3a', name: 'Hip Ins and Outs', metric: 'reps', unit: 'reps', note: 'warmup — cross over, cable, mat or band' },
+          { id: 'lo1a', name: 'Single Leg Good Mornings', metric: 'weight', note: 'crux — or deadlift' },
+          { id: 'lo1b', name: 'Hip Bench Step Down', metric: 'reps', unit: 'reps', note: 'combo' }
         ]},
         { id: 'ch', name: 'Lower - Cable Ham', target: 1, kind: 'all', children: [
-          { id: 'lo2w', name: 'Leg swings and wide splits', metric: 'reps', unit: 'reps', note: 'warmup' },
-          { id: 'lo2b', name: 'Cable hamstring eccentric', metric: 'weight', note: 'crux' },
-          { id: 'lo2c', name: 'Hip flexor warrior pose', metric: 'reps', unit: 'reps', note: 'combo' }
+          { id: 'lo2w', name: 'Leg Swings and Wide Splits', metric: 'reps', unit: 'reps', note: 'warmup' },
+          { id: 'lo2b', name: 'Cable Hamstring Eccentric', metric: 'weight', note: 'crux' },
+          { id: 'lo2c', name: 'Hip Flexor Warrior Pose', metric: 'reps', unit: 'reps', note: 'combo' }
         ]},
         { id: 'sl', name: 'Lower - Single Leg', target: 1, kind: 'all', children: [
-          { id: 'lo1w', name: 'Single leg forward fold', metric: 'reps', unit: 'reps', note: 'warmup' },
-          { id: 'lo3b', name: 'Single leg stand', metric: 'reps', unit: 'seconds', note: 'balance' },
-          { id: 'lo3c', name: 'Single leg airplanes', metric: 'reps', unit: 'reps', note: 'balance' }
+          { id: 'lo1w', name: 'Single Leg Forward Fold', metric: 'reps', unit: 'reps', note: 'warmup' },
+          { id: 'lo3b', name: 'Single Leg Stand', metric: 'reps', unit: 'seconds', note: 'balance' },
+          { id: 'lo3c', name: 'Single Leg Airplanes', metric: 'reps', unit: 'reps', note: 'balance' }
         ]},
         { id: 'uf1', name: 'Upper - Chest', target: 1, kind: 'all', children: [
-          { id: 'up1', name: 'Incline chest + hold / dips + hold', metric: 'weight' },
+          { id: 'up1', name: 'Incline Chest + Hold / Dips + Hold', metric: 'weight' },
           { id: 'up8', name: 'Flys', metric: 'weight' },
-          { id: 'up9', name: 'Shoulder press', metric: 'weight' },
-          { id: 'up3', name: 'Lat bench overhead', metric: 'weight' },
-          { id: 'up2', name: 'Dip hold', metric: 'reps', unit: 'seconds', retired: true }
+          { id: 'up9', name: 'Shoulder Press', metric: 'weight' },
+          { id: 'up3', name: 'Lat Bench Overhead', metric: 'weight' },
+          { id: 'up2', name: 'Dip Hold', metric: 'reps', unit: 'seconds', retired: true }
         ]},
         { id: 'uf2', name: 'Upper - Climbing Optimiser', target: 1, kind: 'all', children: [
-          { id: 'up10', name: 'Reverse rows', metric: 'reps', unit: 'reps', note: 'on bar' },
-          { id: 'up4', name: 'Side raise knee up', metric: 'weight' },
-          { id: 'up5', name: 'Wrist curl reverse', metric: 'weight' },
-          { id: 'up6', name: 'Wrist curls', metric: 'weight' }
+          { id: 'up10', name: 'Reverse Rows', metric: 'reps', unit: 'reps', note: 'on bar' },
+          { id: 'up4', name: 'Side Raise Knee Up', metric: 'weight' },
+          { id: 'up5', name: 'Wrist Curl Reverse', metric: 'weight' },
+          { id: 'up6', name: 'Wrist Curls', metric: 'weight' }
         ]},
         { id: 'uf3', name: 'Upper - Pull', target: 1, kind: 'all', children: [
-          { id: 'up11', name: 'Pull ups / pull downs', metric: 'weight', note: 'focus on the negative' },
-          { id: 'up7', name: 'Wrist side twists', metric: 'reps', unit: 'reps', note: 'long stick' },
-          { id: 'up12', name: 'Side raises lying on bench', metric: 'weight' },
-          { id: 'up13', name: 'Elastiboy curls', metric: 'reps' }
+          { id: 'up11', name: 'Pull Ups / Pull Downs', metric: 'weight', note: 'focus on the negative' },
+          { id: 'up7', name: 'Wrist Side Twists', metric: 'reps', unit: 'reps', note: 'long stick' },
+          { id: 'up12', name: 'Side Raises Lying on Bench', metric: 'weight' },
+          { id: 'up13', name: 'Elastiboy Curls', metric: 'reps' }
         ]}
       ]
     },
@@ -120,53 +120,53 @@ try { if (navigator.storage && navigator.storage.persist) {
       name: 'Mobility', colour: 'var(--stretch)',
       blocks: [
         { id: 'm1', name: 'Middle & Upper Back', target: 1, kind: 'all', note: 'mobility and tiredness solve', children: [
-          { id: 'mb-foam', name: 'Foam roller holds', metric: 'hold' },
+          { id: 'mb-foam', name: 'Foam Roller Holds', metric: 'hold' },
           { id: 'mb-sphinx', name: 'Sphinx', metric: 'hold', note: 'arms more forward' },
-          { id: 'mb-arch', name: 'Arched back', metric: 'hold', note: 'like bikram yoga' },
-          { id: 'mb-wheel', name: 'Wheel pose', metric: 'hold' },
-          { id: 'm1a', name: 'Lower & middle back', metric: 'hold', note: 'whole block, before it was split', retired: true }
+          { id: 'mb-arch', name: 'Arched Back', metric: 'hold', note: 'like bikram yoga' },
+          { id: 'mb-wheel', name: 'Wheel Pose', metric: 'hold' },
+          { id: 'm1a', name: 'Lower & Middle Back', metric: 'hold', note: 'whole block, before it was split', retired: true }
         ]},
         { id: 'm7', name: 'Side - Back', target: 1, kind: 'all', children: [
-          { id: 'sb-side', name: 'Side stretch', metric: 'hold', note: 'yoga standing, or sitting Z legged' },
-          { id: 'sb-arch', name: 'Arched bikram side', metric: 'hold' },
-          { id: 'mb-twist', name: 'Side twists', metric: 'hold' }
+          { id: 'sb-side', name: 'Side Stretch', metric: 'hold', note: 'yoga standing, or sitting Z legged' },
+          { id: 'sb-arch', name: 'Arched Bikram Side', metric: 'hold' },
+          { id: 'mb-twist', name: 'Side Twists', metric: 'hold' }
         ]},
         { id: 'm6', name: 'Chest / Shoulders', target: 1, kind: 'all', children: [
-          { id: 'cs-side', name: 'Lying on one side', metric: 'hold', note: 'upper chest' },
-          { id: 'cs-puppy', name: 'Puppy pose', metric: 'hold' },
-          { id: 'cs-pray', name: 'Praying child pose', metric: 'hold', note: 'stretched out, raised' },
-          { id: 'cs-bolster', name: 'Bolster stretch / cactus pose', metric: 'hold', retired: true },
-          { id: 'cs-bench', name: 'Weighted bench', metric: 'hold', retired: true }
+          { id: 'cs-side', name: 'Lying on One Side', metric: 'hold', note: 'upper chest' },
+          { id: 'cs-puppy', name: 'Puppy Pose', metric: 'hold' },
+          { id: 'cs-pray', name: 'Praying Child Pose', metric: 'hold', note: 'stretched out, raised' },
+          { id: 'cs-bolster', name: 'Bolster Stretch / Cactus Pose', metric: 'hold', retired: true },
+          { id: 'cs-bench', name: 'Weighted Bench', metric: 'hold', retired: true }
         ]},
         { id: 'm3', name: 'Ham & Lower Back', target: 1, kind: 'all', children: [
-          { id: 'hb-straight', name: 'Forward fold straight leg', metric: 'hold' },
-          { id: 'hb-bent', name: 'Forward fold bent leg', metric: 'hold' },
-          { id: 'hb-sit', name: 'Sitting forward fold', metric: 'hold' },
-          { id: 'hm-single', name: 'Single leg forward fold', metric: 'hold' },
+          { id: 'hb-straight', name: 'Forward Fold Straight Leg', metric: 'hold' },
+          { id: 'hb-bent', name: 'Forward Fold Bent Leg', metric: 'hold' },
+          { id: 'hb-sit', name: 'Sitting Forward Fold', metric: 'hold' },
+          { id: 'hm-single', name: 'Single Leg Forward Fold', metric: 'hold' },
           { id: 'mb-pancake', name: 'Pancake', metric: 'hold', note: 'sit and hold' },
-          { id: 'hm-long', name: 'Forward fold long', metric: 'hold', note: 'standing or on floor \u2014 split into the three folds above', retired: true },
-          { id: 'hm-cork', name: 'Cork ball', metric: 'hold', retired: true },
-          { id: 'hm-jeff', name: 'Jefferson curl', metric: 'hold', retired: true }
+          { id: 'hm-long', name: 'Forward Fold Long', metric: 'hold', note: 'standing or on floor \u2014 split into the three folds above', retired: true },
+          { id: 'hm-cork', name: 'Cork Ball', metric: 'hold', retired: true },
+          { id: 'hm-jeff', name: 'Jefferson Curl', metric: 'hold', retired: true }
         ]},
         { id: 'm2', name: 'Glutes', target: 1, kind: 'all', children: [
           { id: 'gl-fig4', name: 'Figure 4', metric: 'hold', note: 'against wall' },
-          { id: 'gl-pigeon', name: 'Pigeon pose', metric: 'hold' },
-          { id: 'gl-child', name: 'Sitting yogi style / cross legged childs pose', metric: 'hold' },
-          { id: 'gl-childhold', name: 'Child pose', metric: 'hold', note: 'hold, relax back & glutes' },
-          { id: 'gl-fig4foam', name: 'Figure 4 + foam', metric: 'hold', retired: true },
-          { id: 'gl-yogi', name: 'Sitting yogi style', metric: 'hold', retired: true },
-          { id: 'm2a', name: 'Glutes / arched back', metric: 'hold', note: 'whole block, before it was split', retired: true }
+          { id: 'gl-pigeon', name: 'Pigeon Pose', metric: 'hold' },
+          { id: 'gl-child', name: 'Sitting Yogi Style / Cross Legged Childs Pose', metric: 'hold' },
+          { id: 'gl-childhold', name: 'Child Pose', metric: 'hold', note: 'hold, relax back & glutes' },
+          { id: 'gl-fig4foam', name: 'Figure 4 + Foam', metric: 'hold', retired: true },
+          { id: 'gl-yogi', name: 'Sitting Yogi Style', metric: 'hold', retired: true },
+          { id: 'm2a', name: 'Glutes / Arched Back', metric: 'hold', note: 'whole block, before it was split', retired: true }
         ]},
         { id: 'm4', name: 'Inner Thigh', target: 1, kind: 'all', children: [
           { id: 'ih-frog', name: 'Frog', metric: 'hold' },
-          { id: 'ih-vwall', name: 'V against wall', metric: 'hold', note: 'feet out only' },
-          { id: 'hm-wide', name: 'Wide splits forward fold', metric: 'hold' },
-          { id: 'ih-baby', name: 'Happy baby', metric: 'hold' }
+          { id: 'ih-vwall', name: 'V Against Wall', metric: 'hold', note: 'feet out only' },
+          { id: 'hm-wide', name: 'Wide Splits Forward Fold', metric: 'hold' },
+          { id: 'ih-baby', name: 'Happy Baby', metric: 'hold' }
         ]},
         { id: 'm5', name: 'Hip Flexor / Quad', target: 1, kind: 'all', children: [
-          { id: 'hq-lunge', name: 'Lizard pose + quad', metric: 'hold' },
-          { id: 'hq-nordic', name: 'Nordic hip flexor', metric: 'hold' },
-          { id: 'hq-sit', name: 'Sitting on legs, leaning backwards', metric: 'hold' }
+          { id: 'hq-lunge', name: 'Lizard Pose + Quad', metric: 'hold' },
+          { id: 'hq-nordic', name: 'Nordic Hip Flexor', metric: 'hold' },
+          { id: 'hq-sit', name: 'Sitting on Legs, Leaning Backwards', metric: 'hold' }
         ]}
       ]
     },
@@ -183,11 +183,11 @@ try { if (navigator.storage && navigator.storage.persist) {
       name: 'Others', colour: 'var(--outdoor)', untracked: true,
       blocks: [
         { id: 'out', name: 'Others', kind: 'all', children: [
-          { id: 'out-f', name: 'Outdoor climb - number of falls', metric: 'reps', unit: 'falls' },
-          { id: 'out-log', name: 'Outdoor climb - simple text log', metric: 'note', note: 'what happened, how it felt' },
-          { id: 'fun-hand', name: 'Handstand practise', metric: 'note', note: 'how it went' },
-          { id: 'fun-jaw', name: 'Jaw work', metric: 'hold' },
-          { id: 'fun-breath', name: 'Breath holds', metric: 'hold' }
+          { id: 'out-f', name: 'Outdoor Climb - Number of Falls', metric: 'reps', unit: 'falls' },
+          { id: 'out-log', name: 'Outdoor Climb - Simple Text Log', metric: 'note', note: 'what happened, how it felt' },
+          { id: 'fun-hand', name: 'Handstand Practise', metric: 'note', note: 'how it went' },
+          { id: 'fun-jaw', name: 'Jaw Work', metric: 'hold' },
+          { id: 'fun-breath', name: 'Breath Holds', metric: 'hold' }
         ]}
       ]
     }
