@@ -55,19 +55,21 @@ try { if (navigator.storage && navigator.storage.persist) {
         { id: 'pe', name: 'Power Endurance', target: 1, kind: 'pick', metricLabel: 'count per grade', children: [
           { id: 'pe-e', name: 'Lead', metric: 'mix',
             grades: ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'] },
-          { id: 'pe-d', name: 'AutoBelay', metric: 'volume' },
-          { id: 'pe-a', name: 'Circuit Board', metric: 'volume', note: 'hard but not max' },
+          { id: 'pe-d', name: 'Double Laps, 2-3m Break', metric: 'mix', noun: 'double lap',
+            note: 'auto belay \u2014 one dot is two laps at the same grade',
+            grades: ['5+', '6a', '6a+', '6b', '6b+', '6c', '6c+'] },
+          { id: 'pe-a', name: 'Circuit Board', metric: 'volume', note: 'hard but not max', retired: true },
           { id: 'pe-b', name: 'Traverse, Both Walls', metric: 'volume', retired: true },
           { id: 'pe-c', name: 'Boulders Level 5', metric: 'volume', retired: true }
+        ]},
+        { id: 'end', name: 'Light Endurance', target: 1, kind: 'pick', metricLabel: 'time on wall', children: [
+          { id: 'end-a', name: 'Traverse Wall 3, 2, 1', metric: 'times' },
+          { id: 'end-b', name: 'AB Super Light - Rainbow', metric: 'times' }
         ]},
         { id: 'sk', name: 'Max Skill', target: 1, kind: 'pick', metricLabel: 'sent vs tried', children: [
           { id: 'sk-a', name: 'Boulder 6 / 7', metric: 'sends' },
           { id: 'sk-b', name: 'Lead 7a & +', metric: 'sends' },
           { id: 'sk-c', name: 'AB 7a & +', metric: 'sends' }
-        ]},
-        { id: 'end', name: 'Light Endurance', target: 1, kind: 'pick', metricLabel: 'time on wall', children: [
-          { id: 'end-a', name: 'Traverse Wall 3, 2, 1', metric: 'times' },
-          { id: 'end-b', name: 'AB Super Light - Rainbow', metric: 'times' }
         ]}
       ]
     },
@@ -488,6 +490,9 @@ try { if (navigator.storage && navigator.storage.persist) {
       return { g: g, n: n, fell: f, clean: n - f };
     });
   }
+  // what one dot stands for: a climb, or a double lap
+  function mixNoun(leaf) { return leaf.noun || 'climb'; }
+  function mixCount(leaf, n) { return n + ' ' + mixNoun(leaf) + (n === 1 ? '' : 's'); }
   function mixTotal(leaf, v) {
     return mixOf(leaf, v).reduce(function (a, x) { return a + x.n; }, 0);
   }
@@ -543,7 +548,7 @@ try { if (navigator.storage && navigator.storage.persist) {
       return (Math.round(h.reduce(function (a, b) { return a + b; }, 0) * 100) / 100) + ' min held';
     }
     if (leaf.metric === 'volume') { return (nums(v.count)[0] || 0) + ' total'; }
-    if (leaf.metric === 'mix') { var mt = mixTotal(leaf, v); return mt + ' climb' + (mt === 1 ? '' : 's'); }
+    if (leaf.metric === 'mix') return mixCount(leaf, mixTotal(leaf, v));
     if (leaf.metric === 'sends') { return sentOf(v) + ' of ' + triedOf(v) + ' sent'; }
     if (leaf.metric === 'attempts') { return (nums(v.count)[0] || 0) + ' tries'; }
     return null;
@@ -619,7 +624,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (mt === 'skill') return (v.skill || '?') + ' \u00b7 ' + sum(v.reps);
     if (mt === 'hold') return sum(minsOf(v)) + ' min';
     if (mt === 'volume') return v.count + ' \u00d7 ' + (v.grade || '\u2014');
-    if (mt === 'mix') return mixTotal(leaf, v) + ' climbs';
+    if (mt === 'mix') return mixCount(leaf, mixTotal(leaf, v));
     if (mt === 'attempts') return v.count + ' tries';
     if (mt === 'sends') return sentOf(v) + '/' + triedOf(v);
     if (mt === 'note') return 'logged';
@@ -734,8 +739,8 @@ try { if (navigator.storage && navigator.storage.persist) {
     var h = '<div class="prog">';
 
     // what to aim at, read before anything else
-    h += '<div class="mx-aim"><div class="mx-aim-a">Last time: ' + n + ' climb' +
-      (n === 1 ? '' : 's') + (top ? ', up to ' + esc(top) : '') + '</div>' +
+    h += '<div class="mx-aim"><div class="mx-aim-a">Last time: ' + esc(mixCount(leaf, n)) +
+      (top ? ', up to ' + esc(top) : '') + '</div>' +
       '<div class="mx-aim-b">' + esc(mixTarget(leaf, last.v)) + '</div></div>';
 
     // then the grid itself
@@ -757,7 +762,7 @@ try { if (navigator.storage && navigator.storage.persist) {
 
     h += '<div class="prog-line">' + es.length + ' session' + (es.length === 1 ? '' : 's') +
       ' \u00b7 <b>' + es.reduce(function (a, e) { return a + mixTotal(leaf, e.v); }, 0) +
-      '</b> climbs in all</div>';
+      '</b> ' + esc(mixNoun(leaf)) + 's in all</div>';
     return h + '</div>';
   }
 
@@ -830,7 +835,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (!t) return r;
     if (leaf.metric === 'mix') {
       var n = mixTotal(leaf, e.v);
-      return n + ' climb' + (n === 1 ? '' : 's') + (r === '\u2014' ? '' : ' \u00b7 ' + r);
+      return mixCount(leaf, n) + (r === '\u2014' ? '' : ' \u00b7 ' + r);
     }
     if (leaf.metric === 'volume' || leaf.metric === 'attempts' ||
         leaf.metric === 'sends' || leaf.metric === 'note') return r;
@@ -1259,7 +1264,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (m === 'volume') return '<div class="field"><label>How many</label><input id="f-count" inputmode="numeric" placeholder="7"></div>' +
       '<div class="field"><label>Grade</label><input id="f-grade" placeholder="6b+"></div>';
     if (m === 'mix') {
-      return '<div class="field"><label>Tap to add a climb</label><div class="mix">' +
+      return '<div class="field"><label>Tap to add a ' + esc(mixNoun(leaf)) + '</label><div class="mix">' +
         gradesOf(leaf).map(function (g) {
           var c = mixColour(leaf, g);
           return '<div class="mix-row" data-grade="' + esc(g) + '" data-clean="0" data-fell="0">' +
@@ -1271,7 +1276,8 @@ try { if (navigator.storage && navigator.storage.persist) {
               ' aria-label="add a ' + esc(g) + ' you fell on"><i class="hollow"></i></button>' +
             '</div>';
         }).join('') + '</div>' +
-        '<div class="hint">Left button for clean, right one if you fell or took. ' +
+        '<div class="hint">Left button for clean, right one if you fell or took' +
+        (leaf.noun === 'double lap' ? ' on either lap' : '') + '. ' +
         'Tap a dot to take it off again.</div>' +
         '<div class="total" id="live"></div></div>';
     }
@@ -1739,7 +1745,7 @@ try { if (navigator.storage && navigator.storage.persist) {
       });
       var live = document.getElementById('live');
       if (live) live.textContent = all
-        ? all + ' climb' + (all === 1 ? '' : 's') + (top ? ', up to ' + top : '') : '';
+        ? mixCount(leafById(state.leaf), all) + (top ? ', up to ' + top : '') : '';
     }
     var more = document.getElementById('mixmore');
     if (more) more.onclick = function () { state.mixAll = !state.mixAll; render(); };
