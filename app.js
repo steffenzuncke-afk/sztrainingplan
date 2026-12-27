@@ -93,9 +93,9 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'lo2c', name: 'Hip Flexor Warrior Pose', metric: 'reps', unit: 'reps', note: 'combo' }
         ]},
         { id: 'sl', name: 'Lower - Single Leg', target: 1, kind: 'all', children: [
-          { id: 'lo1w', name: 'Single Leg Forward Fold', metric: 'reps', unit: 'reps', note: 'warmup' },
+          { id: 'lo3c', name: 'Single Leg Airplanes', metric: 'reps', unit: 'reps', note: 'balance' },
           { id: 'lo3b', name: 'Single Leg Stand', metric: 'reps', unit: 'seconds', note: 'balance' },
-          { id: 'lo3c', name: 'Single Leg Airplanes', metric: 'reps', unit: 'reps', note: 'balance' }
+          { id: 'lo1w', name: 'Single Leg Forward Fold', metric: 'reps', unit: 'reps' }
         ]},
         { id: 'uf1', name: 'Upper - Chest', target: 1, kind: 'all', children: [
           { id: 'up1', name: 'Incline Chest + Hold / Dips + Hold', metric: 'weight' },
@@ -126,6 +126,7 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'mb-sphinx', name: 'Sphinx', metric: 'hold', note: 'arms more forward' },
           { id: 'mb-arch', name: 'Arched Back', metric: 'hold', note: 'like bikram yoga' },
           { id: 'mb-wheel', name: 'Wheel Pose', metric: 'hold' },
+          { id: 'mb-plow', name: 'Plow Pose', metric: 'hold', note: 'legs over head' },
           { id: 'm1a', name: 'Lower & Middle Back', metric: 'hold', note: 'whole block, before it was split', retired: true }
         ]},
         { id: 'm7', name: 'Side - Back', target: 1, kind: 'all', children: [
@@ -144,9 +145,10 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'hb-straight', name: 'Forward Fold Straight Leg', metric: 'hold' },
           { id: 'hb-bent', name: 'Forward Fold Bent Leg', metric: 'hold' },
           { id: 'hb-sit', name: 'Sitting Forward Fold', metric: 'hold' },
-          { id: 'hm-single', name: 'Single Leg Forward Fold', metric: 'hold' },
+          { id: 'hb-splits', name: 'Splits Single Leg (Forward)', metric: 'hold' },
           { id: 'mb-pancake', name: 'Pancake', metric: 'hold', note: 'sit and hold' },
           { id: 'hm-long', name: 'Forward Fold Long', metric: 'hold', note: 'standing or on floor \u2014 split into the three folds above', retired: true },
+          { id: 'hm-single', name: 'Single Leg Forward Fold', metric: 'hold', retired: true },
           { id: 'hm-cork', name: 'Cork Ball', metric: 'hold', retired: true },
           { id: 'hm-jeff', name: 'Jefferson Curl', metric: 'hold', retired: true }
         ]},
@@ -166,9 +168,9 @@ try { if (navigator.storage && navigator.storage.persist) {
           { id: 'ih-baby', name: 'Happy Baby', metric: 'hold' }
         ]},
         { id: 'm5', name: 'Hip Flexor / Quad', target: 1, kind: 'all', children: [
-          { id: 'hq-lunge', name: 'Lizard Pose + Quad', metric: 'hold' },
-          { id: 'hq-nordic', name: 'Nordic Hip Flexor', metric: 'hold' },
-          { id: 'hq-sit', name: 'Sitting on Legs, Leaning Backwards', metric: 'hold' }
+          { id: 'hq-lunge', name: 'Lizard Pose + Quad', metric: 'hold', inSecs: true },
+          { id: 'hq-nordic', name: 'Nordic Hip Flexor', metric: 'hold', inSecs: true },
+          { id: 'hq-sit', name: 'Sitting on Legs, Leaning Backwards', metric: 'hold', inSecs: true }
         ]}
       ]
     },
@@ -543,9 +545,8 @@ try { if (navigator.storage && navigator.storage.persist) {
       return rr.length ? rr.reduce(function (a, b) { return a + b; }, 0) + ' reps' : null;
     }
     if (leaf.metric === 'hold') {
-      var h = nums(minsOf(v));
-      if (!h.length) return null;
-      return (Math.round(h.reduce(function (a, b) { return a + b; }, 0) * 100) / 100) + ' min held';
+      if (!nums(heldOf(leaf, v)).length) return null;
+      return heldTotal(leaf, v) + (leaf.inSecs ? ' sec held' : ' min held');
     }
     if (leaf.metric === 'volume') { return (nums(v.count)[0] || 0) + ' total'; }
     if (leaf.metric === 'mix') return mixCount(leaf, mixTotal(leaf, v));
@@ -558,6 +559,17 @@ try { if (navigator.storage && navigator.storage.persist) {
   function minsOf(v) {
     return (v.mins !== undefined && v.mins !== '') ? v.mins : (v.reps || '');
   }
+  // What was held, in the unit the exercise is measured in. Exercises that moved to
+  // seconds still have older entries in minutes: those convert, except a figure of 10
+  // or more, which was seconds typed into the minutes box.
+  function heldOf(leaf, v) {
+    if (!leaf.inSecs) return minsOf(v);
+    if (v.secs !== undefined && v.secs !== '') return v.secs;
+    return nums(minsOf(v)).map(function (x) { return x >= 10 ? x : Math.round(x * 60); }).join(',');
+  }
+  function heldTotal(leaf, v) {
+    return Math.round(nums(heldOf(leaf, v)).reduce(function (a, b) { return a + b; }, 0) * 100) / 100;
+  }
   // weight and reps pair up set by set; one weight applies to every set
   function sets(v) {
     var w = nums(v.weight), r = nums(v.reps);
@@ -569,7 +581,6 @@ try { if (navigator.storage && navigator.storage.persist) {
     }
     return out;
   }
-  function topWeight(v) { var w = nums(v.weight); return w.length ? Math.max.apply(null, w) : 0; }
   function volumeLoad(v) {
     return sets(v).reduce(function (a, s) { return a + ((s.w || 0) * (s.r || 0)); }, 0);
   }
@@ -597,7 +608,7 @@ try { if (navigator.storage && navigator.storage.persist) {
       ((v.text || '').length > 80 ? '\u2026' : '');
     if (leaf.metric === 'reps') return String(v.reps).replace(/[\s,]+$/, '');   // keep it as typed, bar a trailing comma
     if (leaf.metric === 'skill') return (v.skill || '?') + ' — ' + v.reps;
-    if (leaf.metric === 'hold') return parts(minsOf(v)).map(function (x) { return x + 'm'; }).join(' / ');
+    if (leaf.metric === 'hold') return parts(heldOf(leaf, v)).map(function (x) { return x + (leaf.inSecs ? 's' : 'm'); }).join(' / ');
     if (leaf.metric === 'weight') {
       if (nums(v.weight).length > 1) {
         return sets(v).map(function (s) {
@@ -622,15 +633,14 @@ try { if (navigator.storage && navigator.storage.persist) {
       .reduce(function (a, x) { return x.trim() ? a + secs(x) : a; }, 0));
     if (mt === 'reps') return sum(v.reps) + (leaf.unit ? ' ' + leaf.unit : '');
     if (mt === 'skill') return (v.skill || '?') + ' \u00b7 ' + sum(v.reps);
-    if (mt === 'hold') return sum(minsOf(v)) + ' min';
+    if (mt === 'hold') return heldTotal(leaf, v) + (leaf.inSecs ? ' sec' : ' min');
     if (mt === 'volume') return v.count + ' \u00d7 ' + (v.grade || '\u2014');
     if (mt === 'mix') return mixCount(leaf, mixTotal(leaf, v));
     if (mt === 'attempts') return v.count + ' tries';
     if (mt === 'sends') return sentOf(v) + '/' + triedOf(v);
     if (mt === 'note') return 'logged';
     if (mt === 'weight') {
-      var t = topWeight(v), n = nums(v.reps).reduce(function (a, b) { return a + b; }, 0);
-      return (t ? t + 'kg' : '') + (n ? ' \u00d7 ' + n : '');
+      return totalOf(leaf, v) || raw(leaf, v);
     }
     if (mt === 'run') {
       var dd = parseFloat(v.distance) || 0, tt = secs(v.time);
@@ -839,8 +849,8 @@ try { if (navigator.storage && navigator.storage.persist) {
     }
     if (leaf.metric === 'volume' || leaf.metric === 'attempts' ||
         leaf.metric === 'sends' || leaf.metric === 'note') return r;
-    var multi = (leaf.metric === 'weight' ? sets(e.v).length :
-      leaf.metric === 'reps' || leaf.metric === 'skill' ? nums(e.v.reps).length : leaf.metric === 'hold' ? nums(minsOf(e.v)).length :
+    var multi = (leaf.metric === 'weight' ? (volumeLoad(e.v) ? 2 : sets(e.v).length) :
+      leaf.metric === 'reps' || leaf.metric === 'skill' ? nums(e.v.reps).length : leaf.metric === 'hold' ? nums(heldOf(leaf, e.v)).length :
       String(e.v.times || '').split(',').filter(function (x) { return x.trim(); }).length) > 1;
     return multi ? r + ' \u00b7 ' + t : r;
   }
@@ -856,10 +866,10 @@ try { if (navigator.storage && navigator.storage.persist) {
     if (leaf.metric === 'sends') return sentOf(v) * 1000 + triedOf(v);
     if (leaf.metric === 'note') return 0;
     if (leaf.metric === 'reps' || leaf.metric === 'skill') return nums(v.reps).reduce(function (a, b) { return a + b; }, 0);
-    if (leaf.metric === 'hold') return nums(minsOf(v)).reduce(function (a, b) { return a + b; }, 0);
+    if (leaf.metric === 'hold') return heldTotal(leaf, v);
     if (leaf.metric === 'weight') {
-      // heaviest wins; at equal weight, more total reps wins
-      return topWeight(v) * 10000 + nums(v.reps).reduce(function (a, b) { return a + b; }, 0);
+      // most lifted in total wins, weight x reps over every set; with no weight, most reps
+      return volumeLoad(v) + nums(v.reps).reduce(function (a, b) { return a + b; }, 0) / 1e6;
     }
     if (leaf.metric === 'run') {
       var d = parseFloat(v.distance) || 0, t = secs(v.time);
@@ -1008,7 +1018,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     set('f-times', v.times); set('f-count', v.count); set('f-grade', v.grade);
     set('f-sent', v.sent); set('f-tried', v.tried); set('f-note', v.note);
     set('f-text', v.text); set('f-reps', v.reps); set('f-weight', v.weight);
-    set('f-mins', minsOf(v)); set('f-skill', v.skill);
+    set('f-mins', heldOf(leaf, v)); set('f-skill', v.skill);
     set('f-distance', v.distance); set('f-time', v.time); set('f-desc', v.desc);
   }
 
@@ -1304,7 +1314,7 @@ try { if (navigator.storage && navigator.storage.persist) {
         '<div class="field"><label>Good goes, per set</label>' +
         '<input id="f-reps" inputmode="decimal" placeholder="6   or   6, 4"><div class="total" id="live"></div></div>';
     }
-    if (m === 'hold') return '<div class="field"><label>Minutes held</label><input id="f-mins" inputmode="decimal" placeholder="5   or   5, 3"><div class="total" id="live"></div></div>';
+    if (m === 'hold') return '<div class="field"><label>' + (leaf.inSecs ? 'Seconds held, per set' : 'Minutes held') + '</label><input id="f-mins" inputmode="decimal" placeholder="' + (leaf.inSecs ? '45   or   45, 30' : '5   or   5, 3') + '"><div class="total" id="live"></div></div>';
     if (m === 'weight') return '<div class="pair">' +
       '<div class="field"><label>Weight, kg</label><input id="f-weight" inputmode="decimal" placeholder="18   or   18, 20, 22"></div>' +
       '<div class="field"><label>Reps</label><input id="f-reps" inputmode="decimal" placeholder="10, 10, 10"></div></div>' +
@@ -1344,7 +1354,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     }
     else if (m === 'note') { v.text = g('f-text'); if (!v.text) return null; }
     else if (m === 'reps') { v.reps = g('f-reps'); if (!v.reps) return null; }
-    else if (m === 'hold') { v.mins = g('f-mins'); if (!v.mins) return null; }
+    else if (m === 'hold') { var held = g('f-mins'); if (!held) return null; v[leaf.inSecs ? 'secs' : 'mins'] = held; }
     else if (m === 'skill') {
       var sel = g('f-skill');
       v.skill = sel === '__new' ? g('f-newskill') : sel;
@@ -1579,7 +1589,7 @@ try { if (navigator.storage && navigator.storage.persist) {
     var g = function (id) { var e = document.getElementById(id); return e ? e.value : ''; };
     if (m === 'reps' || m === 'skill') v.reps = g('f-reps');
     else if (m === 'times') v.times = g('f-times');
-    else if (m === 'hold') v.mins = g('f-mins');
+    else if (m === 'hold') v[leaf.inSecs ? 'secs' : 'mins'] = g('f-mins');
     else if (m === 'weight') { v.weight = g('f-weight'); v.reps = g('f-reps'); }
     else if (m === 'run') {
       var d = parseFloat(g('f-distance')) || 0, t = secs(g('f-time'));
